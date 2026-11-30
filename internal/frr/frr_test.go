@@ -1374,6 +1374,54 @@ func testUpdateGoldenFile(t *testing.T, configFile, goldenFile string) {
 	}
 }
 
+func TestDebugTracingForHostSessions(t *testing.T) {
+	configFile := testSetup(t)
+	updater := testUpdater(configFile)
+
+	config := Config{
+		Loglevel: "debug",
+		Underlay: UnderlayConfig{
+			MyASN: 64512,
+			TunnelEndpoint: &TunnelEndpoint{
+				IPv4CIDR: "100.64.0.1/32",
+			},
+			RouterID: "10.0.0.1",
+		},
+		L3VNIs: []L3VNIConfig{
+			{
+				VRF:                "red",
+				ASN:                64512,
+				VNI:                100,
+				RouterID:           "10.0.0.1",
+				RouteDistinguisher: "10.0.0.1:100",
+				LocalNeighbor: &NeighborConfig{
+					ASN:  mustNewPeerASNFromNumber(64515),
+					Addr: "192.169.10.2",
+					ID:   "192.169.10.2",
+				},
+			},
+		},
+		VPNs: []L3VPNConfig{
+			{
+				VRF:                "blue",
+				ASN:                64512,
+				RouterID:           "10.0.0.1",
+				RouteDistinguisher: "10.0.0.1:200",
+				LocalNeighbor: &NeighborConfig{
+					ASN:  mustNewPeerASNFromNumber(64515),
+					Addr: "192.170.10.2",
+					ID:   "192.170.10.2",
+				},
+			},
+		},
+	}
+	if err := ApplyConfig(context.Background(), config, updater); err != nil {
+		t.Fatalf("Failed to apply config: %s", err)
+	}
+
+	testCheckConfigFile(t)
+}
+
 func testGenerateFileNames(t *testing.T) (string, string) {
 	return filepath.Join(testData, filepath.FromSlash(t.Name())), filepath.Join(testData, filepath.FromSlash(t.Name())+".golden")
 }

@@ -147,3 +147,73 @@ func TestRedactPasswordsHandlesRawFRRPasswordFormatting(t *testing.T) {
 		})
 	}
 }
+
+func TestRenderedConfigTracesHostSessionsAtDebugLevel(t *testing.T) {
+	neighbor := func(id string) *NeighborConfig {
+		return &NeighborConfig{
+			ASN:  mustNewPeerASNFromNumber(64515),
+			Addr: id,
+			ID:   id,
+		}
+	}
+	configWithHostSessions := func() Config {
+		return Config{
+			L3VNIs: []L3VNIConfig{
+				{VRF: "red", VNI: 100, LocalNeighbor: neighbor("192.169.10.2")},
+			},
+			VPNs: []L3VPNConfig{
+				{VRF: "blue", LocalNeighbor: neighbor("192.170.10.2")},
+			},
+			Passthrough: &PassthroughConfig{
+				LocalNeighborV4: neighbor("192.171.10.2"),
+				LocalNeighborV6: neighbor("2001:db8:1::2"),
+			},
+		}
+	}
+
+	tests := []struct {
+		name        string
+		loglevel    string
+		wantLines   []string
+		notWantLine string
+	}{
+		{
+			name:     "debug level traces every host session peer",
+			loglevel: "debug",
+			wantLines: []string{
+				"debug bgp update-groups\n",
+				"debug bgp updates out 192.169.10.2\n",
+				"debug bgp updates out 192.170.10.2\n",
+				"debug bgp updates out 192.171.10.2\n",
+				"debug bgp updates out 2001:db8:1::2\n",
+			},
+		},
+		{
+			name:        "informational level renders no debug lines",
+			loglevel:    "informational",
+			notWantLine: "debug bgp updates out",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			config := configWithHostSessions()
+			config.Loglevel = tt.loglevel
+			config.Hostname = "testhost"
+
+			rendered, err := templateConfig(&config)
+			if err != nil {
+				t.Fatalf("failed to render config: %v", err)
+			}
+
+			for _, want := range tt.wantLines {
+				if !strings.Contains(rendered, want) {
+					t.Errorf("rendered config does not contain %q:\n%s", want, rendered)
+				}
+			}
+			if tt.notWantLine != "" && strings.Contains(rendered, tt.notWantLine) {
+				t.Errorf("rendered config should not contain %q:\n%s", tt.notWantLine, rendered)
+			}
+		})
+	}
+}
