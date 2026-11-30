@@ -215,10 +215,13 @@ func evpnRoutesOverUnderlay(params evpnUnderlayParams) {
 	Context("with vnis", func() {
 		AfterEach(func() {
 			dumpIfFails(cs)
-			err := Updater.CleanButUnderlay()
-			Expect(err).NotTo(HaveOccurred())
 			Expect(infra.LeafAConfig.Reset()).To(Succeed())
 			Expect(infra.LeafBConfig.Reset()).To(Succeed())
+			// Deleting the VPN resources while the leaves still advertise
+			// their routes trips the FRR crash family, so let the withdrawal
+			// land first.
+			Expect(Updater.WaitForLearnedVPNRoutesWithdrawal()).To(Succeed())
+			Expect(Updater.CleanButUnderlay()).To(Succeed())
 		})
 
 		BeforeEach(func() {
