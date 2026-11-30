@@ -8,32 +8,13 @@ debug zebra rib
 debug zebra nexthop
 debug zebra dplane dpdk
 debug bgp neighbor-events
-{{/* The global 'debug bgp updates out' crashes bgpd while re-advertising a
-VPN route whose attributes did not change (FRRouting/frr#23087), and the fix
-is not in the FRR 10.7.1 image. The per-neighbor form below only enables the
-announce-walk and per-prefix filter logs, not the crashing attribute dump, so
-host sessions can be traced safely. Once the image carries the fix, replace
-the per-neighbor lines with plain 'debug bgp updates'. */}}
+{{/* 'debug bgp updates out' crashes bgpd while re-advertising a VPN route
+whose attributes did not change (FRRouting/frr#23087), and the fix is not in
+the FRR 10.7.1 image. The per-neighbor form does not help: it sets the same
+global flag when written to the config file, so it crashes just the same.
+Once the image carries the fix, set this back to: debug bgp updates */}}
 debug bgp updates in
 debug bgp update-groups
-{{- range .L3VNIs }}
-{{- if .LocalNeighbor }}
-debug bgp updates out {{ .LocalNeighbor.ID }}
-{{- end }}
-{{- end }}
-{{- range .VPNs }}
-{{- if .LocalNeighbor }}
-debug bgp updates out {{ .LocalNeighbor.ID }}
-{{- end }}
-{{- end }}
-{{- if .Passthrough }}
-{{- with .Passthrough.LocalNeighborV4 }}
-debug bgp updates out {{ .ID }}
-{{- end }}
-{{- with .Passthrough.LocalNeighborV6 }}
-debug bgp updates out {{ .ID }}
-{{- end }}
-{{- end }}
 debug bgp keepalives
 debug bgp nht
 debug bgp zebra

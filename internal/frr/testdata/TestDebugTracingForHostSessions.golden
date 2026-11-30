@@ -10,8 +10,6 @@ debug bgp neighbor-events
 
 debug bgp updates in
 debug bgp update-groups
-debug bgp updates out 192.169.10.2
-debug bgp updates out 192.170.10.2
 debug bgp keepalives
 debug bgp nht
 debug bgp zebra
