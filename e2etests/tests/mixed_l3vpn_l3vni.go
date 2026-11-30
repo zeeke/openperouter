@@ -185,6 +185,9 @@ var _ = Describe("Mixed L3VPN and L3VNI coexistence in different VRFs", Ordered,
 		dumpIfFails(cs, testNamespace)
 		Expect(infra.LeafAConfig.Reset()).To(Succeed())
 		Expect(infra.LeafSRV6Config.Reset()).To(Succeed())
+		// Deleting the VPN resources while the leaves still advertise their
+		// routes trips the FRR crash family, so let the withdrawal land first.
+		Expect(Updater.WaitForLearnedVPNRoutesWithdrawal()).To(Succeed())
 		Expect(Updater.CleanButUnderlay()).To(Succeed())
 		Expect(k8s.DeleteNamespace(cs, testNamespace)).To(Succeed())
 	})

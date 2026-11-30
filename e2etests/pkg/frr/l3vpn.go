@@ -52,6 +52,14 @@ type BGPPath struct {
 	ExtendedCommunity ExtendedCommunity `json:"extendedCommunity"`
 	Nexthops          []Nexthop         `json:"nexthops"`
 	Peer              Peer              `json:"peer"`
+	Local             bool              `json:"local"`
+	Sourced           bool              `json:"sourced"`
+}
+
+// LocallyOriginated tells if the router itself exported the path into the
+// VPN table, as opposed to learning it from a fabric peer.
+func (p BGPPath) LocallyOriginated() bool {
+	return p.Local || p.Sourced || p.ASPath.String == "Local"
 }
 
 type Peer struct {

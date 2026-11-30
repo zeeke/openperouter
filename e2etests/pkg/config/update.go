@@ -32,8 +32,9 @@ type Resources struct {
 }
 
 const (
-	vpnDrainTimeout      = 2 * time.Minute
-	vpnDrainPollInterval = 2 * time.Second
+	vpnDrainTimeout        = 2 * time.Minute
+	learnedVPNDrainTimeout = 30 * time.Second
+	vpnDrainPollInterval   = 2 * time.Second
 )
 
 type Updater struct {
@@ -198,29 +199,44 @@ func (o Updater) CleanAll() error {
 	if len(underlayList.Items) == 0 {
 		return nil
 	}
-	if err := o.waitForVPNRoutesWithdrawal(); err != nil {
+	if err := o.WaitForVPNRoutesWithdrawal(); err != nil {
 		return fmt.Errorf("waiting for VPN routes to be withdrawn before removing the underlay: %w", err)
 	}
 	return o.cli.DeleteAllOf(context.Background(), &v1alpha1.Underlay{},
 		client.InNamespace(o.openpeNamespace))
 }
 
-// waitForVPNRoutesWithdrawal polls every router until both VPN tables are
-// empty. CleanAll is an operation invoked from setup paths, not an assertion,
-// so it owns its own bounded polling instead of leaving it to gomega.
-func (o Updater) waitForVPNRoutesWithdrawal() error {
+// WaitForVPNRoutesWithdrawal polls every router until both VPN tables are
+// empty. It is also invoked from CleanAll, which is an operation called from
+// setup paths rather than an assertion, hence the internal bounded polling
+// instead of leaving it to gomega.
+func (o Updater) WaitForVPNRoutesWithdrawal() error {
+	return o.pollVPNTables(vpnDrainTimeout, vpnTablesEmpty)
+}
+
+// WaitForLearnedVPNRoutesWithdrawal polls every router until the only routes
+// left in the VPN tables are the ones the routers exported themselves. The
+// locally exported routes cannot go away before the VPN resources are
+// deleted, but deleting those resources while routes learned from the fabric
+// are still present trips the FRR crash family, so specs that stop the
+// fabric advertisements wait on this before cleaning up.
+func (o Updater) WaitForLearnedVPNRoutesWithdrawal() error {
+	return o.pollVPNTables(learnedVPNDrainTimeout, learnedVPNRoutesWithdrawn)
+}
+
+func (o Updater) pollVPNTables(timeout time.Duration, drained func(openperouter.RouterExecutor) error) error {
 	routers, err := openperouter.Get(o.clientset, o.hostMode)
 	if err != nil {
 		return fmt.Errorf("getting routers: %w", err)
 	}
 
-	deadline := time.Now().Add(vpnDrainTimeout)
+	deadline := time.Now().Add(timeout)
 	var lastErr error
 	for time.Now().Before(deadline) {
 		lastErr = nil
 		withdrawn := true
 		for exec := range routers.GetExecutors() {
-			if err := vpnTablesEmpty(exec); err != nil {
+			if err := drained(exec); err != nil {
 				withdrawn = false
 				lastErr = err
 				break
@@ -246,6 +262,29 @@ func vpnTablesEmpty(exec openperouter.RouterExecutor) error {
 		}
 		if routes > 0 {
 			return fmt.Errorf("router %s still holds %d %s vpn routes", exec.Name(), routes, family)
+		}
+	}
+	return nil
+}
+
+func learnedVPNRoutesWithdrawn(exec openperouter.RouterExecutor) error {
+	for _, family := range []ipfamily.Family{ipfamily.IPv4, ipfamily.IPv6} {
+		data, err := frr.L3VPNInfo(exec, family)
+		if err != nil {
+			return fmt.Errorf("querying %s vpn table on router %s: %w", family, exec.Name(), err)
+		}
+		learned := 0
+		for _, prefixes := range data.Routes.RouteDistinguishers {
+			for _, paths := range prefixes {
+				for _, path := range paths {
+					if !path.LocallyOriginated() {
+						learned++
+					}
+				}
+			}
+		}
+		if learned > 0 {
+			return fmt.Errorf("router %s still holds %d %s vpn routes learned from the fabric", exec.Name(), learned, family)
 		}
 	}
 	return nil

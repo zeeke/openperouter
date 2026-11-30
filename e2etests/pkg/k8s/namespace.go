@@ -41,6 +41,15 @@ func CreateNamespace(cs clientset.Interface, name string) (*corev1.Namespace, er
 		if err != nil {
 			return false, err
 		}
+		// Pod creation is rejected with a forbidden error until the
+		// namespace controller has provisioned the default service account.
+		_, saErr := cs.CoreV1().ServiceAccounts(name).Get(context.Background(), "default", metav1.GetOptions{})
+		if errors.IsNotFound(saErr) {
+			return false, nil
+		}
+		if saErr != nil {
+			return false, saErr
+		}
 		return true, nil
 	})
 	if err != nil {

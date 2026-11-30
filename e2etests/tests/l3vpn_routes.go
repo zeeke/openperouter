@@ -129,10 +129,12 @@ var _ = Describe("SRV6 routes between bgp and the fabric", Ordered, GroutSupport
 	Context("with L3VPNs", func() {
 		AfterEach(func() {
 			dumpIfFails(cs)
-			Expect(Updater.CleanButUnderlay()).To(Succeed())
-
 			By("Making sure that the leaf configuration is reset for SRv6 after the test")
 			Expect(infra.LeafSRV6Config.Reset()).To(Succeed())
+			// Deleting the VPN resources while the leaf still advertises its
+			// routes trips the FRR crash family, so let the withdrawal land first.
+			Expect(Updater.WaitForLearnedVPNRoutesWithdrawal()).To(Succeed())
+			Expect(Updater.CleanButUnderlay()).To(Succeed())
 		})
 
 		BeforeEach(func() {
