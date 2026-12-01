@@ -253,3 +253,46 @@ func ParseVRFs(vtyshRes string) ([]string, error) {
 	sort.Strings(res)
 	return res, nil
 }
+
+type BGPSummaryPeer struct {
+	State          string `json:"state"`
+	PfxSnt         int    `json:"pfxSnt"`
+	PeerUptimeMsec int64  `json:"peerUptimeMsec"`
+}
+
+type BGPSummaryAF struct {
+	VRFName  string                    `json:"vrfName"`
+	RibCount int                       `json:"ribCount"`
+	Peers    map[string]BGPSummaryPeer `json:"peers"`
+}
+
+// ParseBGPSummaries parses the output of "show bgp vrf all summary json",
+// keyed by VRF name and address family (e.g. "ipv4Unicast"). PfxSnt comes
+// from the peer's update subgroup, so a peer whose subgroup was lost reports
+// zero even when the table holds routes that should be advertised.
+func ParseBGPSummaries(vtyshRes string) (map[string]map[string]BGPSummaryAF, error) {
+	var res map[string]map[string]BGPSummaryAF
+	err := json.Unmarshal([]byte(vtyshRes), &res)
+	if err != nil {
+		return nil, errors.Join(err, errors.New("failed to parse vtysh response"))
+	}
+	return res, nil
+}
+
+// ParsePathPeerIDs parses the output of "show bgp [<vrf>] <afi> <safi> json"
+// and returns the peerId of every path. Locally originated paths report
+// "(unspec)".
+func ParsePathPeerIDs(vtyshRes string) ([]string, error) {
+	var res IPInfo
+	err := json.Unmarshal([]byte(vtyshRes), &res)
+	if err != nil {
+		return nil, errors.Join(err, errors.New("failed to parse vtysh response"))
+	}
+	ids := make([]string, 0)
+	for _, paths := range res.Routes {
+		for _, path := range paths {
+			ids = append(ids, path.PeerID)
+		}
+	}
+	return ids, nil
+}
