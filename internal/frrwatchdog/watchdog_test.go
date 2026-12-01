@@ -4,6 +4,7 @@ package frrwatchdog
 
 import (
 	"fmt"
+	"slices"
 	"testing"
 	"time"
 
@@ -203,10 +204,8 @@ func fakeCli(responses map[string]string, commands *[]string) vtysh.Cli {
 
 func assertCalled(t *testing.T, commands []string, want string) {
 	t.Helper()
-	for _, command := range commands {
-		if command == want {
-			return
-		}
+	if slices.Contains(commands, want) {
+		return
 	}
 	t.Errorf("command %q was not called, commands: %v", want, commands)
 }
