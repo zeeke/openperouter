@@ -78,10 +78,12 @@ RUN groupadd -r -g 92 frr && \
     groupadd -r -g 102 frrvty && \
     usermod -a -G frrvty frr
 
+# The edge release is a rolling prerelease built from the last commit on
+# DPDK/grout main, so these RPMs are not pinned to a fixed version.
 RUN RPMARCH=$(case ${TARGETARCH} in amd64) echo x86_64;; arm64) echo aarch64;; *) echo ${TARGETARCH};; esac) && \
-    curl -fsSL -o /tmp/frr.rpm https://github.com/DPDK/grout/releases/download/v0.20.1/frr.${RPMARCH}.rpm && \
-    curl -fsSL -o /tmp/grout-frr.rpm https://github.com/DPDK/grout/releases/download/v0.20.1/grout-frr.${RPMARCH}.rpm && \
-    curl -fsSL -o /tmp/grout.rpm https://github.com/DPDK/grout/releases/download/v0.20.1/grout.${RPMARCH}.rpm && \
+    curl -fsSL -o /tmp/frr.rpm https://github.com/DPDK/grout/releases/download/edge/frr.${RPMARCH}.rpm && \
+    curl -fsSL -o /tmp/grout-frr.rpm https://github.com/DPDK/grout/releases/download/edge/grout-frr.${RPMARCH}.rpm && \
+    curl -fsSL -o /tmp/grout.rpm https://github.com/DPDK/grout/releases/download/edge/grout.${RPMARCH}.rpm && \
     dnf install -y /tmp/*.rpm && dnf clean all && rm -rf /tmp/*.rpm
 
 COPY --from=builder /go/openperouter/reloader .
@@ -105,7 +107,7 @@ COPY systemdmode/frrconfig/vtysh.conf /etc/frr/vtysh.conf
 COPY systemdmode/frrconfig/frr.conf /etc/frr/frr.conf
 
 RUN ln -s /usr/libexec/frr /usr/lib/frr
-ADD https://raw.githubusercontent.com/FRRouting/frr/refs/tags/frr-10.6.0/docker/ubi8-minimal/docker-start /usr/lib/frr/docker-start
+ADD https://raw.githubusercontent.com/FRRouting/frr/refs/heads/master/docker/ubi8-minimal/docker-start /usr/lib/frr/docker-start
 RUN chmod +x /usr/lib/frr/docker-start
 
 ENTRYPOINT ["/controller"]

@@ -1,4 +1,5 @@
-ARG FRR_IMAGE=quay.io/frrouting/frr:10.7.1
+# The master tag is rebuilt daily from the last commit on FRRouting/frr master.
+ARG FRR_IMAGE=quay.io/frrouting/frr:master
 ARG CNI_PLUGINS_VERSION=012159164d7f552ee7a8ee840447c61611958e87
 
 # Build CNI plugin binaries
@@ -77,11 +78,5 @@ COPY --from=cni-plugins-builder /cni-plugins/bin/dhcp /opt/openperouter/cni/bin/
 COPY systemdmode/frrconfig/daemons /etc/frr/daemons
 COPY systemdmode/frrconfig/vtysh.conf /etc/frr/vtysh.conf
 COPY systemdmode/frrconfig/frr.conf /etc/frr/frr.conf
-
-# Hack for https://github.com/FRRouting/frr/issues/23383
-#          https://github.com/FRRouting/frr/pull/23382
-COPY 0001-tools-frr-reload.py-fix-double-deletion-of-segment-r.patch .
-RUN apk update && apk add patch
-RUN patch /usr/lib/frr/frr-reload.py 0001-tools-frr-reload.py-fix-double-deletion-of-segment-r.patch
 
 ENTRYPOINT ["/controller"]
