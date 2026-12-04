@@ -27,6 +27,7 @@ metadata:
 spec:
   logLevel: debug
   datapath: ${OPENPEROUTER_DATAPATH:-kernel}
+  routerMACPrefix: 02:00:00:00:00:00/32
 EOF
 
 # Wait for controller and router daemonsets to be created and rolled out

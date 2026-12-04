@@ -86,7 +86,7 @@ ${CLI} exec clab-kind-leafkind1 ip link set dev toswitch1 mtu 1500
 ${CLI} exec clab-kind-leafkind2 ip link set dev toswitch2 mtu 1500
 
 echo "=== Step 5: Run container setup scripts ==="
-for c in leafA leafB leafSRV6 hostA_red hostA_blue hostA_default hostB_red hostB_blue hostSRV6_red hostSRV6_blue; do
+for c in leafA leafB leafSRV6 leafkind1 leafkind2 hostA_red hostA_blue hostA_default hostB_red hostB_blue hostSRV6_red hostSRV6_blue; do
     container="clab-kind-${c}"
     echo "Setting up container: ${c}"
 

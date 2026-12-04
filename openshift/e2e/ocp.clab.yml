@@ -29,10 +29,12 @@ topology:
       group: frr
       binds:
         - ../../clab/singlecluster/leafkind1/frr.conf:/etc/frr/frr.conf
+        - ../../clab/leafkind/setup.sh:/setup.sh
     leafkind2:
       group: frr
       binds:
         - ../../clab/singlecluster/leafkind2/frr.conf:/etc/frr/frr.conf
+        - ../../clab/leafkind/setup.sh:/setup.sh
     spine:
       group: frr
       binds:
