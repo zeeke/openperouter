@@ -4,6 +4,9 @@ router bgp {{ .vpn.ASN }} vrf {{ .vpn.VRF }}
   no bgp network import-check
   no bgp default ipv4-unicast
   bgp router-id {{ .vpn.RouterID }}
+  {{- if eq .loglevel "debug" }}
+  no bgp suppress-duplicates
+  {{- end }}
   {{- if not .vpn.UDT4UDT6 }}
   sid vpn per-vrf export auto
   {{- end }}
