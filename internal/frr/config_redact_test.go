@@ -157,3 +157,50 @@ func TestRedactPasswordsHandlesRawFRRPasswordFormatting(t *testing.T) {
 		})
 	}
 }
+
+func TestRenderedConfigTracesUpdatesAtDebugLevel(t *testing.T) {
+	config := Config{
+		Loglevel: "debug",
+		Hostname: "testhost",
+		Underlay: UnderlayConfig{
+			MyASN:    64512,
+			RouterID: "10.0.0.1",
+		},
+		L3VNIs: []L3VNIConfig{
+			{VRF: "red", VNI: 100, LocalNeighbor: &NeighborConfig{
+				ASN:  mustNewPeerASNFromNumber(64515),
+				Addr: "192.169.10.2",
+				ID:   "192.169.10.2",
+			}},
+		},
+		VPNs: []L3VPNConfig{
+			{VRF: "blue", LocalNeighbor: &NeighborConfig{
+				ASN:  mustNewPeerASNFromNumber(64515),
+				Addr: "192.170.10.2",
+				ID:   "192.170.10.2",
+			}},
+		},
+	}
+
+	rendered, err := templateConfig(&config)
+	if err != nil {
+		t.Fatalf("failed to render config: %v", err)
+	}
+
+	wantLines := []string{
+		"debug bgp updates\n",
+		"debug bgp update-groups\n",
+	}
+	// One per router bgp instance: underlay, L3VNI and L3VPN blocks. Without
+	// it, outbound updates debugging crashes bgpd while re-advertising a VPN
+	// route with unchanged attributes (FRRouting/frr#23087).
+	wantSuppress := strings.Count(rendered, "no bgp suppress-duplicates")
+	if wantSuppress != 3 {
+		t.Errorf("rendered config has %d 'no bgp suppress-duplicates' lines, want 3:\n%s", wantSuppress, rendered)
+	}
+	for _, want := range wantLines {
+		if !strings.Contains(rendered, want) {
+			t.Errorf("rendered config does not contain %q:\n%s", want, rendered)
+		}
+	}
+}

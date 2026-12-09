@@ -38,16 +38,20 @@ import (
 	"github.com/openperouter/openperouter/internal/frr/liveness"
 	"github.com/openperouter/openperouter/internal/frr/vtysh"
 	"github.com/openperouter/openperouter/internal/frrconfig"
+	"github.com/openperouter/openperouter/internal/frrwatchdog"
 	"github.com/openperouter/openperouter/internal/logging"
 )
 
 type Args struct {
-	bindAddress     string
-	frrConfigPath   string
-	logLevel        string
-	unixSocket      string
-	watchfrrPidFile string
-	vtyshTimeout    time.Duration
+	bindAddress           string
+	frrConfigPath         string
+	logLevel              string
+	unixSocket            string
+	watchfrrPidFile       string
+	vtyshTimeout          time.Duration
+	sessionWatchdog       bool
+	sessionWatchdogPeriod time.Duration
+	sessionWatchdogGrace  time.Duration
 }
 
 const defaultWatchFRRPidFile = "/var/run/frr/watchfrr.pid"
@@ -62,6 +66,13 @@ func main() {
 		"Timeout for vtysh commands used in health checks")
 	flag.StringVar(&args.watchfrrPidFile, "watchfrr-pid-file",
 		defaultWatchFRRPidFile, "The path of the watchfrr pid file")
+	flag.BoolVar(&args.sessionWatchdog, "session-watchdog", true,
+		"Reset BGP sessions that are established but never received any advertisement"+
+			" despite their table holding routes (FRR 10.7.1 workaround)")
+	flag.DurationVar(&args.sessionWatchdogPeriod, "session-watchdog-period", frrwatchdog.DefaultInterval,
+		"How often the BGP session watchdog polls")
+	flag.DurationVar(&args.sessionWatchdogGrace, "session-watchdog-grace", frrwatchdog.DefaultGrace,
+		"Minimum session age before the BGP session watchdog resets it")
 	flag.Parse()
 
 	_, err := logging.New(args.logLevel)
@@ -124,6 +135,13 @@ func serveReload(args Args) error {
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
+
+	if args.sessionWatchdog {
+		watchdogCli := vtysh.NewCLIWithTimeout(args.vtyshTimeout)
+		watchdog := frrwatchdog.New(watchdogCli,
+			args.sessionWatchdogPeriod, args.sessionWatchdogGrace, frrwatchdog.DefaultCooldown)
+		go watchdog.Run(ctx)
+	}
 
 	serverErr := make(chan error, 1)
 	go func() {
