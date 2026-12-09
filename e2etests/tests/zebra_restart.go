@@ -113,6 +113,7 @@ var _ = Describe("Data plane continuity during zebra restart", PodModeOnly, Orde
 		if err := k8s.DeleteNamespace(cs, testNamespace); err != nil && !apierrors.IsNotFound(err) {
 			Expect(err).NotTo(HaveOccurred())
 		}
+		stripUnderlayGracefulRestart(cs)
 		Expect(Updater.CleanAll()).To(Succeed())
 
 		Eventually(func() error {

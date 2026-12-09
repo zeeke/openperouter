@@ -337,6 +337,7 @@ var _ = Describe("Beta: Named netns auto-rebuilds after deletion", Ordered, func
 		Expect(infra.LeafKind1Config.UpdateConfig(nodes, infra.LeafKindConfiguration{})).To(Succeed())
 		Expect(infra.LeafKind2Config.UpdateConfig(nodes, infra.LeafKindConfiguration{})).To(Succeed())
 
+		stripUnderlayGracefulRestart(cs)
 		err = Updater.CleanAll()
 		Expect(err).NotTo(HaveOccurred())
 
