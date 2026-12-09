@@ -45,12 +45,17 @@ func dumpIfFails(cs clientset.Interface, additionalNamespaces ...string) {
 		return
 	}
 
-	report := ginkgo.CurrentSpecReport()
-	if !report.Failed() {
-		return
-	}
-
-	InspectReporter.Dump(report.FullText(), additionalNamespaces...)
+	// Pod mode: the clab fabric (leafkind1/2, leafA/B, spine) is where
+	// north/south traffic breaks, so collect its FRR state too. Without it,
+	// failures like the stale GR-route blackhole (issue #802) leave no
+	// evidence of which fabric hop dropped the traffic.
+	triage.DumpIfFails(cs, triage.Config{
+		ReportPath:           ReportPath,
+		InspectReporter:      InspectReporter,
+		AdditionalNamespaces: additionalNamespaces,
+		CollectFRRK8sPods:    true,
+		CollectFRRContainers: true,
+	})
 }
 
 func DumpPods(name string, pods []*corev1.Pod) {
