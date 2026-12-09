@@ -62,12 +62,13 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "65001@192.168.1.1",
-							ASN:                   mustNewPeerASNFromNumber(65001),
-							Addr:                  "192.168.1.1",
-							ID:                    "192.168.1.1",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
 						},
 					},
 				},
@@ -105,12 +106,13 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "external@192.168.1.1",
-							ASN:                   mustNewPeerASNFromType("External"),
-							Addr:                  "192.168.1.1",
-							ID:                    "192.168.1.1",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
+							Name:                   "external@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromType("External"),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
 						},
 					},
 				},
@@ -153,12 +155,13 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "internal@192.168.1.1",
-							ASN:                   mustNewPeerASNFromType("Internal"),
-							Addr:                  "192.168.1.1",
-							ID:                    "192.168.1.1",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
+							Name:                   "internal@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromType("Internal"),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
 						},
 					},
 				},
@@ -201,12 +204,13 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "65000@192.168.1.1",
-							ASN:                   mustNewPeerASNFromNumber(65000),
-							Addr:                  "192.168.1.1",
-							ID:                    "192.168.1.1",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
+							Name:                   "65000@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65000),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
 						},
 					},
 				},
@@ -257,10 +261,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -334,10 +339,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8::1:192:168:1:1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8::1:192:168:1:1",
-							ID:   "2001:db8::1:192:168:1:1",
+							Name:                   "65001@2001:db8::1:192:168:1:1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8::1:192:168:1:1",
+							ID:                     "2001:db8::1:192:168:1:1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -411,10 +417,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -499,14 +506,15 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "65001@192.168.1.100",
-							ASN:                   mustNewPeerASNFromNumber(65001),
-							Addr:                  "192.168.1.100",
-							ID:                    "192.168.1.100",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
-							BFDEnabled:            true,
-							BFDProfile:            "neighbor-192.168.1.100",
+							Name:                   "65001@192.168.1.100",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.100",
+							ID:                     "192.168.1.100",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
+							BFDEnabled:             true,
+							BFDProfile:             "neighbor-192.168.1.100",
 						},
 					},
 				},
@@ -557,14 +565,15 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "65001@192.168.1.100",
-							ASN:                   mustNewPeerASNFromNumber(65001),
-							Addr:                  "192.168.1.100",
-							ID:                    "192.168.1.100",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
-							BFDEnabled:            true,
-							BFDProfile:            "",
+							Name:                   "65001@192.168.1.100",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.100",
+							ID:                     "192.168.1.100",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
+							BFDEnabled:             true,
+							BFDProfile:             "",
 						},
 					},
 				},
@@ -610,10 +619,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -680,10 +690,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -752,10 +763,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -820,10 +832,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -896,10 +909,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -972,10 +986,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -1028,12 +1043,13 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:                  "65001@192.168.1.1",
-							ASN:                   mustNewPeerASNFromNumber(65001),
-							Addr:                  "192.168.1.1",
-							ID:                    "192.168.1.1",
-							NetworkLayerProtocols: []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
-							EBGPMultiHop:          false,
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
+							NetworkLayerProtocols:  []networklayerprotocol.NLP{{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast}},
+							EBGPMultiHop:           false,
 						},
 					},
 				},
@@ -1081,10 +1097,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -1153,10 +1170,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -1212,10 +1230,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8::1",
-							ID:   "2001:db8::1",
+							Name:                   "65001@2001:db8::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8::1",
+							ID:                     "2001:db8::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 							},
@@ -1276,10 +1295,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -1334,10 +1354,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8::1",
-							ID:   "2001:db8::1",
+							Name:                   "65001@2001:db8::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8::1",
+							ID:                     "2001:db8::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 							},
@@ -1402,10 +1423,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8::1",
-							ID:   "2001:db8::1",
+							Name:                   "65001@2001:db8::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8::1",
+							ID:                     "2001:db8::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -1490,10 +1512,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -1563,10 +1586,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -1640,10 +1664,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -1711,10 +1736,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -1790,10 +1816,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -1867,10 +1894,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -1936,10 +1964,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -2014,10 +2043,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -2124,10 +2154,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name:      "65001@test",
-							ASN:       mustNewPeerASNFromNumber(65001),
-							Interface: "test",
-							ID:        "test",
+							Name:                   "65001@test",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Interface:              "test",
+							ID:                     "test",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -2264,10 +2295,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -2340,10 +2372,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -2403,10 +2436,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -2454,10 +2488,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 							},
@@ -2629,10 +2664,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8:192:168:1::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8:192:168:1::1",
-							ID:   "2001:db8:192:168:1::1",
+							Name:                   "65001@2001:db8:192:168:1::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8:192:168:1::1",
+							ID:                     "2001:db8:192:168:1::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.VPN},
@@ -2801,10 +2837,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8:192:168:1::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8:192:168:1::1",
-							ID:   "2001:db8:192:168:1::1",
+							Name:                   "65001@2001:db8:192:168:1::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8:192:168:1::1",
+							ID:                     "2001:db8:192:168:1::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.VPN},
@@ -2922,10 +2959,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8:192:168:1::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8:192:168:1::1",
-							ID:   "2001:db8:192:168:1::1",
+							Name:                   "65001@2001:db8:192:168:1::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8:192:168:1::1",
+							ID:                     "2001:db8:192:168:1::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.VPN},
@@ -3057,10 +3095,11 @@ func TestAPItoFRR(t *testing.T) {
 					},
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@2001:db8:192:168:1::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8:192:168:1::1",
-							ID:   "2001:db8:192:168:1::1",
+							Name:                   "65001@2001:db8:192:168:1::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8:192:168:1::1",
+							ID:                     "2001:db8:192:168:1::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.VPN},
@@ -3251,10 +3290,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.122.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.122.1",
-							ID:   "192.168.122.1",
+							Name:                   "65001@192.168.122.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.122.1",
+							ID:                     "192.168.122.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -3264,10 +3304,11 @@ func TestAPItoFRR(t *testing.T) {
 							ExtendedNexthop: false,
 						},
 						{
-							Name: "65001@2001:db8:192:168:1::1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "2001:db8:192:168:1::1",
-							ID:   "2001:db8:192:168:1::1",
+							Name:                   "65001@2001:db8:192:168:1::1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "2001:db8:192:168:1::1",
+							ID:                     "2001:db8:192:168:1::1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.IPv6, SAFI: networklayerprotocol.Unicast},
@@ -3388,10 +3429,11 @@ func TestAPItoFRR(t *testing.T) {
 					RouterID: "10.0.0.0",
 					Neighbors: []frr.NeighborConfig{
 						{
-							Name: "65001@192.168.1.1",
-							ASN:  mustNewPeerASNFromNumber(65001),
-							Addr: "192.168.1.1",
-							ID:   "192.168.1.1",
+							Name:                   "65001@192.168.1.1",
+							DisableGracefulRestart: true,
+							ASN:                    mustNewPeerASNFromNumber(65001),
+							Addr:                   "192.168.1.1",
+							ID:                     "192.168.1.1",
 							NetworkLayerProtocols: []networklayerprotocol.NLP{
 								{AFI: networklayerprotocol.IPv4, SAFI: networklayerprotocol.Unicast},
 								{AFI: networklayerprotocol.L2VPN, SAFI: networklayerprotocol.EVPN},
@@ -3735,14 +3777,16 @@ func TestAPItoFRRGracefulRestart(t *testing.T) {
 	}
 
 	tests := []struct {
-		name string
-		gr   *v1alpha1.GracefulRestartConfig
-		want *frr.GracefulRestart
+		name                   string
+		gr                     *v1alpha1.GracefulRestartConfig
+		want                   *frr.GracefulRestart
+		wantDisablePerNeighbor bool
 	}{
 		{
-			name: "GR disabled (nil)",
-			gr:   nil,
-			want: nil,
+			name:                   "GR disabled (nil)",
+			gr:                     nil,
+			want:                   nil,
+			wantDisablePerNeighbor: true,
 		},
 		{
 			name: "GR enabled with defaults",
@@ -3781,6 +3825,13 @@ func TestAPItoFRRGracefulRestart(t *testing.T) {
 
 			if !cmp.Equal(got.Underlay.GracefulRestart, tt.want) {
 				t.Errorf("GracefulRestart diff: %s", cmp.Diff(tt.want, got.Underlay.GracefulRestart))
+			}
+
+			for _, n := range got.Underlay.Neighbors {
+				if n.DisableGracefulRestart != tt.wantDisablePerNeighbor {
+					t.Errorf("neighbor %s: DisableGracefulRestart = %v, want %v",
+						n.ID, n.DisableGracefulRestart, tt.wantDisablePerNeighbor)
+				}
 			}
 
 			if tt.want != nil {
@@ -4321,11 +4372,12 @@ func TestAPItoFRRListenRange(t *testing.T) {
 			},
 			wantNeighbors: []frr.NeighborConfig{
 				{
-					Name:                  "internal@192.168.10.0/24",
-					ASN:                   mustNewPeerASNFromType("Internal"),
-					ListenRange:           "192.168.10.0/24",
-					ID:                    "192.168.10.0/24",
-					NetworkLayerProtocols: []networklayerprotocol.NLP{ipv4},
+					Name:                   "internal@192.168.10.0/24",
+					DisableGracefulRestart: true,
+					ASN:                    mustNewPeerASNFromType("Internal"),
+					ListenRange:            "192.168.10.0/24",
+					ID:                     "192.168.10.0/24",
+					NetworkLayerProtocols:  []networklayerprotocol.NLP{ipv4},
 				},
 			},
 		},
@@ -4336,10 +4388,11 @@ func TestAPItoFRRListenRange(t *testing.T) {
 			},
 			wantNeighbors: []frr.NeighborConfig{
 				{
-					Name:        "internal@fd00:10::/64",
-					ASN:         mustNewPeerASNFromType("Internal"),
-					ListenRange: "fd00:10::/64",
-					ID:          "fd00:10::/64",
+					Name:                   "internal@fd00:10::/64",
+					DisableGracefulRestart: true,
+					ASN:                    mustNewPeerASNFromType("Internal"),
+					ListenRange:            "fd00:10::/64",
+					ID:                     "fd00:10::/64",
 					// The base underlay has an IPv4 tunnel endpoint, so the
 					// ipv4 unicast family is enabled by default alongside the
 					// ipv6 unicast of the listen range, which in turn enables
@@ -4368,11 +4421,12 @@ func TestAPItoFRRListenRange(t *testing.T) {
 			},
 			wantNeighbors: []frr.NeighborConfig{
 				{
-					Name:                  "internal@192.168.10.0/24",
-					ASN:                   mustNewPeerASNFromType("Internal"),
-					ListenRange:           "192.168.10.0/24",
-					ID:                    "192.168.10.0/24",
-					NetworkLayerProtocols: []networklayerprotocol.NLP{evpnWithRRClient, ipv4},
+					Name:                   "internal@192.168.10.0/24",
+					DisableGracefulRestart: true,
+					ASN:                    mustNewPeerASNFromType("Internal"),
+					ListenRange:            "192.168.10.0/24",
+					ID:                     "192.168.10.0/24",
+					NetworkLayerProtocols:  []networklayerprotocol.NLP{evpnWithRRClient, ipv4},
 				},
 			},
 		},
@@ -4383,11 +4437,12 @@ func TestAPItoFRRListenRange(t *testing.T) {
 			},
 			wantNeighbors: []frr.NeighborConfig{
 				{
-					Name:                  "64517@192.168.11.2",
-					ASN:                   mustNewPeerASNFromNumber(64517),
-					Addr:                  "192.168.11.2",
-					ID:                    "192.168.11.2",
-					NetworkLayerProtocols: []networklayerprotocol.NLP{ipv4},
+					Name:                   "64517@192.168.11.2",
+					DisableGracefulRestart: true,
+					ASN:                    mustNewPeerASNFromNumber(64517),
+					Addr:                   "192.168.11.2",
+					ID:                     "192.168.11.2",
+					NetworkLayerProtocols:  []networklayerprotocol.NLP{ipv4},
 				},
 			},
 		},

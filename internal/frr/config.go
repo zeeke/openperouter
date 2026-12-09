@@ -192,6 +192,10 @@ type NeighborConfig struct {
 	// with v6 nexthops if you do not have v4 configured on interfaces.
 	ExtendedNexthop bool
 	UpdateSource    string
+	// DisableGracefulRestart withdraws the graceful-restart capability for
+	// this neighbor so the peer flushes its routes as soon as the session
+	// goes down, instead of retaining them as stale for the restart time.
+	DisableGracefulRestart bool
 }
 
 // ActivateFor tells whether the neighbor activates the given address family.

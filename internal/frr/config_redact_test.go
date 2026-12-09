@@ -21,7 +21,7 @@ func TestNeighborConfigPasswordRedactedInLogs(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelDebug}))
 	logger.Info("test neighbor config", "neighbor", nc)
 
-	want := `neighbor="{Name: ASN:64513 Addr:192.168.1.2 Interface: ID:192.168.1.2 Port:<nil> HoldTime:<nil> KeepaliveTime:<nil> ConnectTime:<nil> Password:<REDACTED> BFDEnabled:false BFDProfile: EBGPMultiHop:false EBGPMultiHopTTL:<nil> NetworkLayerProtocols:[] ListenRange: ExtendedNexthop:false UpdateSource:}"`
+	want := `neighbor="{Name: ASN:64513 Addr:192.168.1.2 Interface: ID:192.168.1.2 Port:<nil> HoldTime:<nil> KeepaliveTime:<nil> ConnectTime:<nil> Password:<REDACTED> BFDEnabled:false BFDProfile: EBGPMultiHop:false EBGPMultiHopTTL:<nil> NetworkLayerProtocols:[] ListenRange: ExtendedNexthop:false UpdateSource: DisableGracefulRestart:false}"`
 	if !strings.Contains(buf.String(), want) {
 		t.Fatalf("log output does not contain expected redacted neighbor:\nwant substring: %s\ngot: %s", want, buf.String())
 	}

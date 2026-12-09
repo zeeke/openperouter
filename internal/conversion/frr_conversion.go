@@ -279,6 +279,15 @@ func bfdProfilesFromNeighbors(apiNeighbors []v1alpha1.Neighbor) []frr.BFDProfile
 
 func applyGracefulRestart(config *frr.UnderlayConfig, gr *v1alpha1.GracefulRestartConfig) {
 	if gr == nil {
+		// Graceful restart is opt-in: when the underlay does not configure
+		// it, disable the capability per neighbor so fabric peers flush the
+		// routes we advertise as soon as the session goes down. Without this,
+		// a session that dies while graceful-restart was negotiated leaves
+		// helpers retaining our routes as stale for the restart time,
+		// blackholing traffic through withdrawn paths.
+		for i := range config.Neighbors {
+			config.Neighbors[i].DisableGracefulRestart = true
+		}
 		return
 	}
 	config.GracefulRestart = &frr.GracefulRestart{

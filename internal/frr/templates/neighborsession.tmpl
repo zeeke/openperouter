@@ -38,4 +38,7 @@
 {{- if .neighbor.UpdateSource }}
   neighbor {{ .neighbor.ID }} update-source {{ .neighbor.UpdateSource }}
 {{- end }}
+{{- if .neighbor.DisableGracefulRestart }}
+  neighbor {{ .neighbor.ID }} graceful-restart-disable
+{{- end }}
 {{- end -}}
