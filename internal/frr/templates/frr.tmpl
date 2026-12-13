@@ -8,9 +8,12 @@ debug zebra rib
 debug zebra nexthop
 debug zebra dplane dpdk
 debug bgp neighbor-events
-{{/* Workaround needed until https://github.com/frrouting/frr/pull/23087 lands in our FRR image */}}
-{{/* Once this is fixed in our FRR image, set this back to: debug bgp updates */}}
-debug bgp updates in
+{{/* Outbound updates debugging needs 'no bgp suppress-duplicates' on every
+router bgp instance (rendered below at debug level): re-advertising a VPN
+route with unchanged attributes crashes bgpd otherwise (FRRouting/frr#23087,
+fix not in the FRR 10.7.1 image). */}}
+debug bgp updates
+debug bgp update-groups
 debug bgp keepalives
 debug bgp nht
 debug bgp zebra
@@ -48,6 +51,9 @@ router bgp {{ .Underlay.MyASN }}
   no bgp default ipv4-unicast
   bgp bestpath as-path multipath-relax
   bgp router-id {{ .Underlay.RouterID }}
+{{- if eq .Loglevel "debug" }}
+  no bgp suppress-duplicates
+{{- end }}
 {{- if .Underlay.GracefulRestart }}
   bgp graceful-restart
   bgp graceful-restart preserve-fw-state
@@ -102,12 +108,14 @@ exit
 {{- range $n := .L3VNIs }}
 {{- template "vni" dict
     "vni" $n
-    "routerASN" $.Underlay.MyASN -}}
+    "routerASN" $.Underlay.MyASN
+    "loglevel" $.Loglevel -}}
 {{- end }}
 {{- range $n := .VPNs }}
 {{- template "vpn" dict
-    "vpn" $n 
-    "routerASN" $.Underlay.MyASN -}}
+    "vpn" $n
+    "routerASN" $.Underlay.MyASN
+    "loglevel" $.Loglevel -}}
 {{- end }}
 {{- range .RawConfig }}
 {{ .Config }}

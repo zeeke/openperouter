@@ -4,6 +4,9 @@ router bgp {{ .vni.ASN }} vrf {{ .vni.VRF }}
   no bgp network import-check
   no bgp default ipv4-unicast
   bgp router-id {{ .vni.RouterID }}
+  {{- if eq .loglevel "debug" }}
+  no bgp suppress-duplicates
+  {{- end }}
 
   {{- if .vni.LocalNeighbor }}
   {{ template "localneighbor" dict "vni" .vni "routerASN" .routerASN -}}

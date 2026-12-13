@@ -800,3 +800,93 @@ func TestVRFs(t *testing.T) {
 		t.Fatalf("unexpected vrf list: %s", cmp.Diff(parsed, expected))
 	}
 }
+
+const bgpSummaries = `{
+  "default": {
+    "ipv4Unicast": {
+      "routerId": "10.0.0.1",
+      "as": 64512,
+      "vrfName": "default",
+      "ribCount": 2,
+      "peers": {
+        "192.168.1.2": {
+          "state": "Established",
+          "pfxSnt": 3,
+          "peerUptimeMsec": 3600000
+        }
+      }
+    }
+  },
+  "red": {
+    "ipv4Unicast": {
+      "routerId": "10.0.0.1",
+      "as": 64512,
+      "vrfName": "red",
+      "ribCount": 4,
+      "peers": {
+        "192.169.10.3": {
+          "state": "Established",
+          "pfxSnt": 0,
+          "peerUptimeMsec": 420000
+        },
+        "192.169.10.4": {
+          "state": "Idle",
+          "pfxSnt": 0,
+          "peerUptimeMsec": 0
+        }
+      }
+    }
+  }
+}`
+
+func TestBGPSummaries(t *testing.T) {
+	parsed, err := ParseBGPSummaries(bgpSummaries)
+	if err != nil {
+		t.Fatalf("Failed to parse %s", err)
+	}
+
+	red := parsed["red"]["ipv4Unicast"]
+	if red.RibCount != 4 {
+		t.Errorf("red ribCount = %d, want 4", red.RibCount)
+	}
+	wedged := red.Peers["192.169.10.3"]
+	if wedged.State != "Established" || wedged.PfxSnt != 0 {
+		t.Errorf("red peer 192.169.10.3 = %+v, want Established with PfxSnt 0", wedged)
+	}
+	if wedged.PeerUptimeMsec != 420000 {
+		t.Errorf("red peer 192.169.10.3 uptime = %d, want 420000", wedged.PeerUptimeMsec)
+	}
+
+	def := parsed["default"]["ipv4Unicast"]
+	healthy := def.Peers["192.168.1.2"]
+	if healthy.PfxSnt != 3 {
+		t.Errorf("default peer 192.168.1.2 pfxSnt = %d, want 3", healthy.PfxSnt)
+	}
+}
+
+const peerIDTable = `{
+  "vrfName": "red",
+  "routes": {
+    "192.169.10.3/32": [
+      {"valid": true, "peerId": "(unspec)"}
+    ],
+    "192.168.20.0/24": [
+      {"valid": true, "peerId": "192.168.11.2"},
+      {"valid": true, "peerId": "192.169.10.3"}
+    ]
+  }
+}`
+
+func TestPathPeerIDs(t *testing.T) {
+	parsed, err := ParsePathPeerIDs(peerIDTable)
+	if err != nil {
+		t.Fatalf("Failed to parse %s", err)
+	}
+
+	// The routes map iterates in random order, so compare sorted.
+	sort.Strings(parsed)
+	expected := []string{"(unspec)", "192.168.11.2", "192.169.10.3"}
+	if !cmp.Equal(parsed, expected) {
+		t.Fatalf("unexpected peer ids: %s", cmp.Diff(parsed, expected))
+	}
+}
